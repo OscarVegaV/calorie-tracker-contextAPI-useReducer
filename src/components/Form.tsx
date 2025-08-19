@@ -1,15 +1,11 @@
 import { useState, useEffect } from "react"
-import type { ChangeEvent, FormEvent, Dispatch } from "react"
+import type { ChangeEvent, FormEvent } from "react"
 import { v4 as uuidv4 } from "uuid"
 import { categories } from "../data/categories"
 import type { Activity } from "../types"
-import type { ActivityActions, ActivityState } from "../reducers/activity-reducer"
+import { useActivity } from "../hooks/useActivity"
 
 
-type FormProps = {
-    dispatch: Dispatch<ActivityActions>
-    state: ActivityState
-}
 
 const initialState : Activity = {
     id: uuidv4(), // Generate a unique ID for the activity
@@ -19,7 +15,8 @@ const initialState : Activity = {
     // calories: '' as unknown as number // Start as empty string for input, cast to number for Activity type
 }
 
-export default function Form({dispatch, state} : FormProps) {
+export default function Form() {
+    const { state, dispatch } = useActivity();
 
     const [activity, setActivity] = useState<Activity>(initialState)
 
